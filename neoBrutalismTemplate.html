@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Néo-Brutalisme - Design Template</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Arial Black', 'Arial Bold', sans-serif;
+            background-color: #FFF9E6;
+            color: #000000;
+            line-height: 1.6;
+            padding-top: 100px;
+        }
+
+        /* Navbar Flottante */
+        .navbar {
+            position: fixed;
+            top: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 90%;
+            max-width: 1200px;
+            background-color: #FF6B6B;
+            border: 4px solid #000000;
+            padding: 15px 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 8px 8px 0px 0px #000000;
+            z-index: 1000;
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: 900;
+            color: #000000;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 20px;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: #000000;
+            text-decoration: none;
+            font-weight: 900;
+            font-size: 16px;
+            text-transform: uppercase;
+            padding: 8px 16px;
+            border: 3px solid #000000;
+            background-color: #FFFFFF;
+            transition: all 0.2s;
+        }
+
+        .nav-links a:hover {
+            background-color: #000000;
+            color: #FFFFFF;
+            transform: translate(-2px, -2px);
+            box-shadow: 4px 4px 0px 0px #000000;
+        }
+
+        /* Container Principal */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 40px 20px;
+        }
+
+        /* Section Hero */
+        .hero {
+            background-color: #4ECDC4;
+            border: 5px solid #000000;
+            padding: 60px 40px;
+            margin-bottom: 40px;
+            box-shadow: 12px 12px 0px 0px #000000;
+        }
+
+        .hero h1 {
+            font-size: 72px;
+            font-weight: 900;
+            text-transform: uppercase;
+            margin-bottom: 20px;
+            line-height: 1.1;
+        }
+
+        .hero p {
+            font-size: 24px;
+            font-weight: 700;
+            margin-bottom: 30px;
+        }
+
+        /* Boutons Néo-Brutalistes */
+        .btn {
+            display: inline-block;
+            padding: 18px 36px;
+            font-size: 18px;
+            font-weight: 900;
+            text-transform: uppercase;
+            text-decoration: none;
+            color: #000000;
+            border: 4px solid #000000;
+            background-color: #FFE66D;
+            cursor: pointer;
+            transition: all 0.2s;
+            box-shadow: 6px 6px 0px 0px #000000;
+        }
+
+        .btn:hover {
+            transform: translate(-3px, -3px);
+            box-shadow: 9px 9px 0px 0px #000000;
+        }
+
+        .btn-primary {
+            background-color: #FF6B6B;
+            color: #FFFFFF;
+        }
+
+        .btn-secondary {
+            background-color: #95E1D3;
+        }
+
+        .btn-group {
+            display: flex;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        /* Cards */
+        .card-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-bottom: 40px;
+        }
+
+        .card {
+            background-color: #FFFFFF;
+            border: 4px solid #000000;
+            padding: 30px;
+            box-shadow: 8px 8px 0px 0px #000000;
+            transition: all 0.2s;
+        }
+
+        .card:hover {
+            transform: translate(-4px, -4px);
+            box-shadow: 12px 12px 0px 0px #000000;
+        }
+
+        .card h3 {
+            font-size: 28px;
+            font-weight: 900;
+            text-transform: uppercase;
+            margin-bottom: 15px;
+            color: #FF6B6B;
+        }
+
+        .card p {
+            font-size: 16px;
+            font-weight: 700;
+            margin-bottom: 20px;
+        }
+
+        /* Section avec fond coloré */
+        .section-colored {
+            background-color: #FFE66D;
+            border: 5px solid #000000;
+            padding: 50px 40px;
+            margin-bottom: 40px;
+            box-shadow: 10px 10px 0px 0px #000000;
+        }
+
+        .section-colored h2 {
+            font-size: 48px;
+            font-weight: 900;
+            text-transform: uppercase;
+            margin-bottom: 30px;
+        }
+
+        /* Divs décoratifs */
+        .decorative-box {
+            background-color: #95E1D3;
+            border: 4px solid #000000;
+            padding: 25px;
+            margin: 20px 0;
+            box-shadow: 6px 6px 0px 0px #000000;
+        }
+
+        .decorative-box h3 {
+            font-size: 24px;
+            font-weight: 900;
+            text-transform: uppercase;
+            margin-bottom: 15px;
+        }
+
+        /* Footer */
+        .footer {
+            background-color: #000000;
+            color: #FFFFFF;
+            border: 5px solid #000000;
+            padding: 40px;
+            margin-top: 60px;
+            text-align: center;
+        }
+
+        .footer p {
+            font-size: 18px;
+            font-weight: 700;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .navbar {
+                flex-direction: column;
+                gap: 15px;
+                padding: 20px;
+            }
+
+            .nav-links {
+                flex-direction: column;
+                width: 100%;
+            }
+
+            .nav-links a {
+                text-align: center;
+            }
+
+            .hero h1 {
+                font-size: 42px;
+            }
+
+            .hero p {
+                font-size: 18px;
+            }
+
+            .btn-group {
+                flex-direction: column;
+            }
+
+            .btn {
+                width: 100%;
+                text-align: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navbar Flottante -->
+    <nav class="navbar">
+        <div class="logo">BRUTAL</div>
+        <ul class="nav-links">
+            <li><a href="#accueil">Accueil</a></li>
+            <li><a href="#services">Services</a></li>
+            <li><a href="#projets">Projets</a></li>
+            <li><a href="#contact">Contact</a></li>
+        </ul>
+    </nav>
+
+    <div class="container">
+        <!-- Section Hero -->
+        <section id="accueil" class="hero">
+            <h1>Design<br>Néo-Brutaliste</h1>
+            <p>Un style audacieux avec des bordures épaisses, des couleurs vives et des ombres portées.</p>
+            <div class="btn-group">
+                <a href="#" class="btn btn-primary">Commencer</a>
+                <a href="#" class="btn btn-secondary">En savoir plus</a>
+            </div>
+        </section>
+
+        <!-- Section Services -->
+        <section id="services" class="section-colored">
+            <h2>Nos Services</h2>
+            <div class="card-grid">
+                <div class="card">
+                    <h3>Design Web</h3>
+                    <p>Création de sites web avec un style néo-brutaliste unique et moderne.</p>
+                    <a href="#" class="btn">Découvrir</a>
+                </div>
+                <div class="card">
+                    <h3>UI/UX</h3>
+                    <p>Interfaces utilisateur audacieuses avec des éléments visuels percutants.</p>
+                    <a href="#" class="btn">Explorer</a>
+                </div>
+                <div class="card">
+                    <h3>Branding</h3>
+                    <p>Identité visuelle forte avec des couleurs vives et des formes géométriques.</p>
+                    <a href="#" class="btn">Voir plus</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section avec divs décoratifs -->
+        <section id="projets">
+            <div class="decorative-box">
+                <h3>Projet 1</h3>
+                <p>Description du projet avec un style néo-brutaliste. Bordures épaisses, couleurs contrastées et ombres portées.</p>
+                <a href="#" class="btn btn-primary">Voir le projet</a>
+            </div>
+
+            <div class="decorative-box" style="background-color: #FF6B6B; color: #FFFFFF;">
+                <h3>Projet 2</h3>
+                <p>Un autre projet avec un fond coloré différent. Le style reste cohérent avec des bordures noires épaisses.</p>
+                <a href="#" class="btn" style="background-color: #000000; color: #FFFFFF;">Découvrir</a>
+            </div>
+
+            <div class="decorative-box" style="background-color: #4ECDC4;">
+                <h3>Projet 3</h3>
+                <p>Troisième projet avec une palette de couleurs turquoise. Toujours avec le même style brutaliste.</p>
+                <a href="#" class="btn btn-secondary">Explorer</a>
+            </div>
+        </section>
+
+        <!-- Section Contact -->
+        <section id="contact" class="section-colored" style="background-color: #95E1D3;">
+            <h2>Contactez-Nous</h2>
+            <div class="card">
+                <h3>Restons en contact</h3>
+                <p>Vous avez un projet en tête ? N'hésitez pas à nous contacter pour discuter de vos besoins.</p>
+                <div class="btn-group">
+                    <a href="#" class="btn btn-primary">Envoyer un message</a>
+                    <a href="#" class="btn">Appeler</a>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <p>&copy; 2024 Néo-Brutalisme Design. Tous droits réservés.</p>
+    </footer>
+
+    <script>
+        // Smooth scroll pour les liens de navigation
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Animation au survol des boutons
+        document.querySelectorAll('.btn').forEach(btn => {
+            btn.addEventListener('mouseenter', function() {
+                this.style.transform = 'translate(-3px, -3px)';
+            });
+            
+            btn.addEventListener('mouseleave', function() {
+                this.style.transform = 'translate(0, 0)';
+            });
+        });
+    </script>
+</body>
+</html>
